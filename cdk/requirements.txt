@@ -1,0 +1,10 @@
+# Pinned to versions validated with this sample.
+# Update deliberately and re-run `pytest tests/unit/` after upgrading.
+aws-cdk-lib==2.253.0
+constructs==10.6.0
+
+# Direct dependencies of cdk/app.py and cdk/cdk/resolver.py.
+# Listed explicitly so the resolved versions don't drift with
+# transitive dep updates from aws-cdk-lib.
+pyyaml==6.0.3
+boto3==1.43.6

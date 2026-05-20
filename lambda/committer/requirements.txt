@@ -1,0 +1,2 @@
+pyiceberg==0.11.0
+pyarrow==20.0.0

@@ -1,59 +1,52 @@
 # Contributing Guidelines
 
-Thank you for your interest in contributing to our project. Whether it's a bug report, new feature, correction, or additional
-documentation, we greatly value feedback and contributions from our community.
+Thank you for your interest in contributing to this AWS sample. This repository
+demonstrates how to deploy a queryable file metadata catalog for Amazon FSx for
+NetApp ONTAP using Amazon S3 Tables and Amazon Athena. It is sample code, not
+an actively maintained product, and the contribution surface is intentionally
+narrow.
 
-Please read through this document before submitting any issues or pull requests to ensure we have all the necessary
-information to effectively respond to your bug report or contribution.
+## Reporting bugs and feature requests
 
-
-## Reporting Bugs/Feature Requests
-
-We welcome you to use the GitHub issue tracker to report bugs or suggest features.
-
-When filing an issue, please check existing open, or recently closed, issues to make sure somebody else hasn't already
-reported the issue. Please try to include as much information as you can. Details like these are incredibly useful:
+Use the [GitHub Issues](../../issues) tracker to report bugs or request
+enhancements. Before opening a new issue, please check existing open and closed
+issues to avoid duplicates. When reporting a bug, please include:
 
 * A reproducible test case or series of steps
-* The version of our code being used
-* Any modifications you've made relevant to the bug
-* Anything unusual about your environment or deployment
+* The version of the code being used (commit hash or release tag)
+* Any modifications relevant to the bug
+* The version of any AWS services or runtimes involved
 
+## Contributing via pull requests
 
-## Contributing via Pull Requests
-Contributions via pull requests are much appreciated. Before sending us a pull request, please ensure that:
+Contributions via pull requests are welcome. Before submitting, please:
 
-1. You are working against the latest source on the *main* branch.
-2. You check existing open, and recently merged, pull requests to make sure someone else hasn't addressed the problem already.
-3. You open an issue to discuss any significant work - we would hate for your time to be wasted.
-
-To send us a pull request, please:
-
-1. Fork the repository.
-2. Modify the source; please focus on the specific change you are contributing. If you also reformat all the code, it will be hard for us to focus on your change.
-3. Ensure local tests pass.
-4. Commit to your fork using clear commit messages.
-5. Send us a pull request, answering any default questions in the pull request interface.
-6. Pay attention to any automated CI failures reported in the pull request, and stay involved in the conversation.
-
-GitHub provides additional document on [forking a repository](https://help.github.com/articles/fork-a-repo/) and
-[creating a pull request](https://help.github.com/articles/creating-a-pull-request/).
-
+1. Open an issue to discuss any non-trivial change first, so we can confirm it
+   aligns with the goals of the sample.
+2. Fork the repository and create a feature branch from `main`.
+3. Keep changes focused. One logical change per pull request.
+4. Run the existing unit tests (`cd cdk && pytest tests/unit/`) and confirm they
+   still pass.
+5. Submit the pull request and respond to review feedback.
 
 ## Finding contributions to work on
-Looking at the existing issues is a great way to find something to contribute on. As our projects, by default, use the default GitHub issue labels (enhancement/bug/duplicate/help wanted/invalid/question/wontfix), looking at any 'help wanted' issues is a great place to start.
 
+Looking at existing issues is a great way to find something to contribute on.
+Issues labeled `good first issue` are a good place to start.
 
 ## Code of Conduct
+
 This project has adopted the [Amazon Open Source Code of Conduct](https://aws.github.io/code-of-conduct).
 For more information see the [Code of Conduct FAQ](https://aws.github.io/code-of-conduct-faq) or contact
 opensource-codeofconduct@amazon.com with any additional questions or comments.
 
-
 ## Security issue notifications
-If you discover a potential security issue in this project we ask that you notify AWS/Amazon Security via our [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do **not** create a public github issue.
 
+If you discover a potential security issue in this project, please notify AWS
+Security via the [vulnerability reporting page](https://aws.amazon.com/security/vulnerability-reporting/).
+**Please do not create a public GitHub issue for security vulnerabilities.**
 
 ## Licensing
 
-See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+See the [LICENSE](LICENSE) file for the project's licensing. By contributing,
+you agree that your contributions will be licensed under the same terms.

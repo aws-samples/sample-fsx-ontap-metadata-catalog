@@ -1,0 +1,31 @@
+[tool.bandit]
+# Bandit configuration for the FSx ONTAP metadata catalog sample.
+# We document each suppression so security reviewers can audit the
+# rationale rather than chasing false positives.
+exclude_dirs = [
+  ".venv",
+  "cdk/.venv",
+  "cdk/.build",
+  "cdk/.scanner-build",
+  "cdk/cdk.out",
+]
+
+[tool.bandit.assert_used]
+# Allow asserts in unit tests.
+skips = ["**/tests/**"]
+
+[tool.bandit.any_other_function_with_shell_equals_true]
+no_shell = []
+
+# Per-file rule suppressions.
+#
+# B311 (random.* used for non-cryptographic purposes) is suppressed
+# in scripts/seed_realistic.py — that script generates sample data
+# for demonstration, not security-sensitive output.
+[tool.bandit.tests]
+
+# Bandit doesn't natively support per-file test exclusion via TOML,
+# but we keep the project-wide suppression list documented here for
+# clarity. Inline `# nosec` comments are used in catalog_stack.py
+# (B105 — JSONPath references) and lambda/snapshot/handler.py
+# (B310 — fixed https URL to ONTAP).

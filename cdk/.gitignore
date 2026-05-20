@@ -1,0 +1,18 @@
+*.swp
+__pycache__
+.pytest_cache
+.venv
+*.egg-info
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+cdk.context.json
+
+# Lambda build outputs
+.build/
+.scanner-build/
+
+# Local working config — never publish
+fsx-ontap-catalog-config.yaml
+scanner_synth.py

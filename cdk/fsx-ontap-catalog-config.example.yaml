@@ -1,0 +1,65 @@
+# FSx ONTAP metadata catalog configuration
+#
+# Customer inputs: FSx volumes and VPC networking the customer already
+# has. CDK provisions everything else (S3 Tables catalog, staging
+# bucket, Lambdas, state machines, alarms).
+#
+# Volumes can come from any combination of FSx for NetApp ONTAP file
+# systems and storage virtual machines, as long as their management
+# endpoints are reachable from the configured VPC subnet. The
+# resolver derives each volume's parent file system, SVM, ONTAP
+# management endpoint, S3 Access Point alias, parent VPC, and
+# availability zone automatically from the IDs you supply at synth
+# time.
+
+catalog:
+  # S3 Tables bucket name. Must be unique within your AWS account
+  # and Region. Defaults to "fsx-ontap-metadata-catalog".
+  name: fsx-ontap-metadata-catalog
+
+  # AWS region the deployment runs in.
+  region: us-east-1
+
+  # Number of automated ONTAP snapshots the solution retains per
+  # volume. Older ones are pruned at the end of each scan.
+  retain_snapshots: 7
+
+  # Networking. The snapshot Lambda attaches to this subnet + SG.
+  # The subnet must be a *private* subnet (Lambda ENIs in a VPC never
+  # receive a public IP, so a public subnet alone won't give the
+  # Lambda outbound internet access — only NAT gateway / VPC endpoints
+  # do). The subnet must be able to reach the ONTAP cluster
+  # management endpoint *and* AWS Secrets Manager. The resolver
+  # derives the parent VPC and availability zone from the subnet at
+  # synth time.
+  #
+  # Example: vpc_subnet_id: subnet-01234567890abcdef
+  vpc_subnet_id: REPLACE-WITH-YOUR-SUBNET-ID
+  vpc_security_group_id: REPLACE-WITH-YOUR-SECURITY-GROUP-ID
+
+  # Default ONTAP credentials, used when a volume entry doesn't
+  # override them. The secret value can be either a plain-string
+  # password or a JSON object with a `password` key (e.g.
+  # {"username": "fsxadmin", "password": "<your-password>"}); the
+  # Lambda extracts the `password` field if the JSON form is used.
+  #
+  # Example: ontap_secret_id: my-fsx/fsxadmin-password
+  ontap_secret_id: REPLACE-WITH-YOUR-SECRET-NAME-OR-ARN
+  ontap_user: fsxadmin
+
+volumes:
+  # Each volume entry is the FSx volume ID and a scan schedule.
+  # Volumes inherit the catalog-level ontap_secret_id and ontap_user
+  # unless they override them, so a single deployment can catalog
+  # volumes from multiple file systems and SVMs that have different
+  # admin credentials.
+  #
+  # Example with two volumes from one file system:
+  - volume_id: REPLACE-WITH-YOUR-VOLUME-ID
+    schedule: "rate(1 hour)"
+
+  # Example with a per-volume credential override (commented):
+  # - volume_id: fsvol-aaaaaaaaaaaaaaaaa
+  #   schedule: "rate(6 hours)"
+  #   ontap_secret_id: another-fs/fsxadmin
+  #   ontap_user: fsxadmin
